@@ -1,0 +1,65 @@
+
+.nav-link{
+  color: #acacac;
+}
+.nav-link:hover{
+  color: #09b114;
+}
+
+.footer-color{
+  color: #09b114;
+}
+
+.navbar-nav > .active > a {
+color: red;
+}
+
+.hero {
+    background: linear-gradient(45deg, #09b114 0%, #61fc6b 100%);
+    color: white;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.carousel-image {
+  height: 600px; 
+  object-fit: cover; 
+}
+
+footer {
+    background-color:  #09b114;
+    color: #fff;
+    padding: 3rem 0;
+  }
+
+.social-icons a {
+    font-size: 1.25rem;
+  }
+
+.nav-link.active {
+  border-bottom: 2px solid #09b114;
+}
+
+.carousel-inner img {
+  transition: transform 0.3s ease-in-out;
+}
+
+.carousel-inner img:hover {
+  transform: scale(1.02);
+}
+
+.project-card-text {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .project-card-text {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .project-card-text {
+    font-size: 2rem;
+  }
+}
