@@ -8,6 +8,8 @@ import Activity from './pages/activity';
 import About from './pages/aboutUs';
 import Footer from './component/footer';
 import CreateData from './pages/createData';
+import ProtectedRoute from './component/ProtectedRoute';
+import Login from './pages/login';
 
 function App() {
   return (
@@ -75,12 +77,20 @@ function App() {
 
         {/* Main Content */}
         <div className="flex-grow-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/activity" element={<Activity />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/create" element={<CreateData />} />
-          </Routes>
+         <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/activity" element={<Activity />} />
+        <Route path="/about" element={<About />} />
+        <Route
+          path="/create"
+          element={
+            <ProtectedRoute>
+              <CreateData />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/login" element={<Login />} />
+      </Routes>
         </div>
 
         {/* Footer */}

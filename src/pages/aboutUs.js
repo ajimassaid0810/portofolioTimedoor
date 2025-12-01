@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import teacher1 from '../images/people/teacher1ori.jpg';
-import teacher2 from '../images/people/teacher2.jpg';
+import teacher2 from '../images/people/teacher.jpg';
 
 
 function AboutUs() {

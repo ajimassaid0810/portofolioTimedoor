@@ -5,12 +5,14 @@ function CreateData() {
   const [title, setTitle] = useState('');
   const [level, setLevel] = useState('');
   const [name, setName] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
+  const [imageFile, setImageFile] = useState(null);
   const [category, setCategory] = useState('Junior Coder');
   const [link, setLink] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState('');
+
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,6 +21,41 @@ function CreateData() {
     setSuccessMessage('');
 
     try {
+      let imageUrl = '';const handleImageUpload = async () => {
+  // 512 KB = 512 * 1024 bytes
+  const MAX_SIZE = 512 * 1024;
+
+  if (!imageFile) {
+    throw new Error('No image file selected.');
+  }
+
+  if (imageFile.size > MAX_SIZE) {
+    throw new Error('Image size exceeds 512 KB. Please choose a smaller image.');
+  }
+
+  const fileExt = imageFile.name.split('.').pop();
+  const fileName = `${Date.now()}.${fileExt}`;
+  const filePath = `${fileName}`;
+
+  const { data, error } = await supabase.storage
+    .from('projectimage')
+    .upload(filePath, imageFile);
+
+  if (error) {
+    throw new Error('Image upload failed: ' + error.message);
+  }
+
+  const { data: publicUrlData } = supabase.storage
+    .from('projectimage')
+    .getPublicUrl(filePath);
+
+  return publicUrlData.publicUrl;
+};
+
+      if (imageFile) {
+        imageUrl = await handleImageUpload();
+      }
+
       const { error } = await supabase.from('students_portofolio').insert([
         {
           title,
@@ -37,7 +74,8 @@ function CreateData() {
       setTitle('');
       setLevel('');
       setName('');
-      setImageUrl('');
+      setImageFile(null);
+      
       setCategory('Junior Coder');
       setLink('');
     } catch (err) {
@@ -64,7 +102,6 @@ function CreateData() {
             <input
               type="text"
               className="form-control"
-              placeholder="Enter student name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -76,7 +113,6 @@ function CreateData() {
             <input
               type="text"
               className="form-control"
-              placeholder="Beginner, Intermediate..."
               value={level}
               onChange={(e) => setLevel(e.target.value)}
               required
@@ -88,7 +124,6 @@ function CreateData() {
             <input
               type="text"
               className="form-control"
-              placeholder="Project title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
@@ -114,13 +149,13 @@ function CreateData() {
           </div>
 
           <div className="col-md-6">
-            <label className="form-label fw-semibold">Image URL</label>
+            <label className="form-label fw-semibold">Project Image</label>
             <input
-              type="url"
+              type="file"
               className="form-control"
-              placeholder="https://example.com/image.jpg"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
+              accept="image/*"
+              onChange={(e) => setImageFile(e.target.files[0])}
+              required
             />
           </div>
 
@@ -129,7 +164,6 @@ function CreateData() {
             <input
               type="url"
               className="form-control"
-              placeholder="https://project-link.com"
               value={link}
               onChange={(e) => setLink(e.target.value)}
             />
